@@ -22,6 +22,9 @@ function BackupTab({ SERVER_URL, t }) {
       window.URL.revokeObjectURL(url);
       a.remove();
     } catch (err) {
+      // Sessizce yutmak yerine gercek sebebi konsola birak; kullaniciya
+      // gosterilen mesaj ayni kaliyor.
+      console.error('BackupTab: yedek indirilemedi:', err);
       setError(t.serverError);
     } finally {
       setLoading(false);

@@ -16,6 +16,9 @@ function InstalledTab({ socket, SERVER_URL, logs, setLogs, isProcessing, setIsPr
       const data = await res.json();
       setApps(data.apps || []);
     } catch (err) {
+      // Sessizce yutmak yerine gercek sebebi konsola birak; kullaniciya
+      // gosterilen mesaj ayni kaliyor.
+      console.error('InstalledTab: kurulu uygulamalar alinamadi:', err);
       setError(t.serverError);
     } finally {
       setLoading(false);

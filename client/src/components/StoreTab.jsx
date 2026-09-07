@@ -23,6 +23,9 @@ function StoreTab({ socket, SERVER_URL, logs, setLogs, isProcessing, setIsProces
         setError(t.noResults);
       }
     } catch (err) {
+      // Sessizce yutmak yerine gercek sebebi konsola birak; kullaniciya
+      // gosterilen mesaj ayni kaliyor.
+      console.error('StoreTab: magaza aramasi basarisiz:', err);
       setError(t.serverError);
     } finally {
       setLoading(false);

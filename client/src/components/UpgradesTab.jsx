@@ -3,7 +3,7 @@ import { RefreshCw, Download, PackageOpen } from 'lucide-react';
 import Terminal from './Terminal';
 
 function UpgradesTab({ 
-  apps, loading, error, selectedApps, isUpgrading, logs, 
+  apps, loading, selectedApps, isUpgrading, logs, 
   checkUpdates, toggleSelect, toggleSelectAll, startUpgrade, cancelUpgrade, t 
 }) {
   return (

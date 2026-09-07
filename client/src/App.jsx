@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { io } from 'socket.io-client';
-import { Settings, RefreshCw, Download, TerminalSquare, AlertCircle, Sun, Moon, ArrowUp, PackageOpen } from 'lucide-react';
-import Terminal from './components/Terminal';
+import { TerminalSquare, AlertCircle, Sun, Moon, ArrowUp } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import UpgradesTab from './components/UpgradesTab';
 import StoreTab from './components/StoreTab';
@@ -148,6 +147,9 @@ function App() {
       const allIds = new Set((data.apps || []).map(a => a.id));
       setSelectedApps(allIds);
     } catch (err) {
+      // Sessizce yutmak yerine gercek sebebi konsola birak; kullaniciya
+      // gosterilen mesaj ayni kaliyor.
+      console.error('App: uygulama listesi alinamadi:', err);
       setError(t.serverError);
     } finally {
       setLoading(false);
