@@ -96,6 +96,18 @@ header {
   box-shadow: 0 4px 14px 0 rgba(59, 130, 246, 0.39);
 }
 
+.btn-primary:disabled {
+  /* Butonun tamamini soldurmak (.btn:disabled opacity) etiketi de
+     soldurdugu icin devre disi primary butonun yazisi 4.36:1'e
+     dusuyordu; WCAG AA 4.5 istiyor. Devre disi halde tam opak ama daha
+     koyu bir zemin kullaniyoruz: 'pasif' oldugu bakinca anlasiliyor ve
+     beyaz etiket 8.72:1 ile net kaliyor. */
+  opacity: 1;
+  background: #1e40af;
+  color: #fff;
+  box-shadow: none;
+}
+
 .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
