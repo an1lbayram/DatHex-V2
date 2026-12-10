@@ -158,11 +158,9 @@ describe('API integration', () => {
   });
 
   describe('GET /api/export', () => {
-    const exportPath = path.join(__dirname, '../../dathex-export.json');
-
-    afterEach(() => {
-      if (fs.existsSync(exportPath)) fs.unlinkSync(exportPath);
-    });
+    function extractExportPath(cmd) {
+      return cmd.match(/-o '([^']+)'/)[1];
+    }
 
     it('returns 500 when the winget export command fails', async () => {
       execMock.mockImplementation((_cmd, _opts, cb) => cb(new Error('export failed'), '', ''));
@@ -172,7 +170,9 @@ describe('API integration', () => {
     });
 
     it('downloads and cleans up the export file on success', async () => {
-      execMock.mockImplementation((_cmd, _opts, cb) => {
+      let exportPath;
+      execMock.mockImplementation((cmd, _opts, cb) => {
+        exportPath = extractExportPath(cmd);
         fs.writeFileSync(exportPath, JSON.stringify({ Sources: [] }));
         cb(null, '', '');
       });

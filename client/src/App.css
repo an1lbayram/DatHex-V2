@@ -78,8 +78,8 @@ header {
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 2px;
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 3px;
 }
 
 .btn:disabled {
@@ -208,6 +208,16 @@ header {
   min-width: 0;
 }
 
+.search-input-wrapper input {
+  border-color: var(--border-color) !important;
+  background: var(--bg-color-secondary) !important;
+}
+
+.search-input-wrapper input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
 /* Table Layout */
 .table-container {
   overflow-x: auto;
@@ -233,7 +243,7 @@ th, td {
 th {
   background: rgba(59, 130, 246, 0.08);
   font-weight: 700;
-  color: var(--accent-color);
+  color: var(--accent-text-color);
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -287,6 +297,10 @@ tr:hover td {
   background: rgba(255, 255, 255, 0.08);
   display: inline-block;
   word-break: break-word;
+}
+
+.responsive-table td:nth-child(4) .badge[style] {
+  color: var(--source-badge-text) !important;
 }
 
 /* Terminal Styles */
@@ -460,7 +474,7 @@ tr:hover td {
 
 .nav-item.active {
   background: rgba(59, 130, 246, 0.15);
-  color: var(--accent-color);
+  color: var(--accent-text-color);
   box-shadow: inset 4px 0 0 var(--accent-color);
 }
 

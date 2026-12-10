@@ -6,8 +6,10 @@ const http = require('http');
 const { Server } = require('socket.io');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 
 const { parseWingetOutput, parseWingetListOutput, parseWingetSearchOutput } = require('./lib/winget-parser');
+const { runWingetUpgradeCheck } = require('./lib/winget-check');
 const { isValidWingetId, isValidSearchQuery, isOriginAllowed } = require('./lib/validators');
 const { createRateLimiter } = require('./lib/rate-limiter');
 
@@ -80,7 +82,7 @@ function buildApp({ exec = realExec, spawn = realSpawn } = {}) {
       return res.json(cache.check.data);
     }
 
-    exec('powershell -NoProfile -Command "winget upgrade --accept-source-agreements --disable-interactivity"', { encoding: 'utf8', timeout: 120000, maxBuffer: 1024 * 1024 * 5 }, (error, stdout, stderr) => {
+    runWingetUpgradeCheck(exec, (error, stdout, stderr) => {
       if (error) {
         console.error('Winget check error:', error.message);
         if (!stdout) {
@@ -100,7 +102,7 @@ function buildApp({ exec = realExec, spawn = realSpawn } = {}) {
       cache.check.data = parsed;
       cache.check.timestamp = Date.now();
       res.json(parsed);
-    });
+    }, { disableInteractivity: true, maxBuffer: 1024 * 1024 * 5 });
   });
 
   // Endpoint to list installed apps
@@ -158,7 +160,7 @@ function buildApp({ exec = realExec, spawn = realSpawn } = {}) {
 
   // Endpoint to export apps
   app.get('/api/export', (req, res) => {
-    const exportPath = path.join(__dirname, 'dathex-export.json');
+    const exportPath = path.join(__dirname, `dathex-export-${crypto.randomUUID()}.json`);
     exec(`powershell -NoProfile -Command "winget export -o '${exportPath}' --accept-source-agreements"`, { encoding: 'utf8', timeout: 120000 }, (error) => {
       if (error) return res.status(500).json({ error: error.message });
       if (fs.existsSync(exportPath)) {

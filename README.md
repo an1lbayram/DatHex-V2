@@ -22,68 +22,69 @@
 
 ---
 
-## 💻 Sistem Gereksinimleri
+## 🚀 Kolay Kurulum
 
-1. **Windows 10 veya Windows 11**
-2. **Node.js** (v18.0.0 veya üzeri): [Node.js İndir](https://nodejs.org/)
-3. **Git**: [Git İndir](https://git-scm.com/)
-4. **Winget:** (Windows Paket Yöneticisi)
+### Ön koşullar
 
----
+- **Windows 10 veya Windows 11**
+- **Node.js 22.13 veya üzeri (22.x) ya da 24 ve üzeri** ve npm: [Node.js İndir](https://nodejs.org/)
+- **Git**: [Git İndir](https://git-scm.com/)
+- **Winget (Windows Paket Yöneticisi)**: Uygulama yönetimi ve güncelleme özellikleri için gereklidir. Windows'ta yoksa Microsoft Store'dan **App Installer**'ı yükleyin.
 
-## 🚀 Kurulum ve Çalıştırma
+PowerShell veya CMD'de `node --version`, `npm --version`, `git --version` ve `winget --version` komutlarıyla kurulumları kontrol edin.
 
-### ⚡ Tek Satırda Kurulum ve Çalıştırma (Hızlı Başlangıç)
+### 1. Depoyu indirin
 
-Terminalinizde aşağıdaki komutu yapıştırarak sunucu ve istemci paketlerini yükleyip uygulamayı başlatabilirsiniz:
-
-```bash
-git clone https://github.com/an1lbayram/DatHex-V2.git && cd DatHex-V2 && cd server && npm install && cd ../client && npm install && cd .. && node server/index.js
-```
-
-*(Windows CMD kullanıyorsanız, `DatHex.bat` dosyasına çift tıklayarak da başlatabilirsiniz).*
-
----
-
-### 📋 Adım Adım Kurulum (Hiç Bilmeyenler İçin)
-
-#### 1️⃣ Terminal / Komut Satırını Açın
-Windows Başlat menüsünden `PowerShell` veya `CMD` uygulamasını açın.
-
-#### 2️⃣ Depoyu Klonlayın
-Projeyi bilgisayarınıza indirmek için şu komutu çalıştırın:
-```bash
+```powershell
 git clone https://github.com/an1lbayram/DatHex-V2.git
-```
-
-#### 3️⃣ Proje Dizini İçine Geçin
-```bash
 cd DatHex-V2
 ```
 
-#### 4️⃣ Sunucu (Server) Bağımlılıklarını Yükleyin
-```bash
+### 2. Bağımlılıkları yükleyin
+
+Sunucu ve istemci klasörlerinde ayrı ayrı `npm install` çalıştırın:
+
+```powershell
 cd server
 npm install
-cd ..
-```
-
-#### 5️⃣ İstemci (Client) Bağımlılıklarını Yükleyin
-```bash
-cd client
+cd ..\client
 npm install
-cd ..
 ```
 
-#### 6️⃣ Uygulamayı Başlatın
-Sunucuyu çalıştırmak için:
-```bash
-node server/index.js
-```
-*(Alternatif olarak proje ana dizinindeki `DatHex.bat` dosyasına tıklayabilirsiniz).*
+### 3. Uygulamayı geliştirme modunda çalıştırın
 
-#### 7️⃣ Tarayıcıda Açın
-Tarayıcınızı açıp `http://localhost:3001` adresine gidin. DatHex V2 yönetim paneli karşınızda!
+İki ayrı terminal açın. İlk terminalde sunucuyu başlatın:
+
+```powershell
+cd DatHex-V2\server
+node index.js
+```
+
+İkinci terminalde istemciyi başlatın:
+
+```powershell
+cd DatHex-V2\client
+npm run dev
+```
+
+Vite'ın gösterdiği yerel adresi tarayıcıda açın. Sunucu `http://localhost:3001` adresinde çalışır.
+
+### Derleme ve test komutları
+
+İstemci klasöründe (`cd DatHex-V2\client`) kullanılabilir:
+
+```powershell
+npm run build
+npm run test
+```
+
+Sunucu testlerini çalıştırmak için sunucu klasöründe (`cd DatHex-V2\server`) şu komutu kullanın:
+
+```powershell
+npm run test
+```
+
+`dev` ve `build` scriptleri istemci `package.json`'ında tanımlıdır; sunucu `package.json`'ında `dev`/`build` scripti yoktur. Bu nedenle sunucu doğrudan `node index.js` ile başlatılır.
 
 ---
 

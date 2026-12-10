@@ -11,6 +11,9 @@
   --success-color: #10b981;
   --error-color: #ef4444;
   --warning-color: #f59e0b;
+  --accent-text-color: #60a5fa;
+  --source-badge-text: #bfdbfe;
+  --focus-ring-color: #93c5fd;
   --border-color: rgba(255, 255, 255, 0.08);
   --glass-bg: rgba(22, 25, 37, 0.7);
   --font-body: 'Inter', sans-serif;
@@ -25,6 +28,11 @@
   --text-secondary: #475569;
   --accent-color: #2563eb;
   --accent-hover: #1d4ed8;
+  --success-color: #047857;
+  --error-color: #b91c1c;
+  --accent-text-color: #1d4ed8;
+  --source-badge-text: #1e40af;
+  --focus-ring-color: #1d4ed8;
   --border-color: rgba(0, 0, 0, 0.1);
   --glass-bg: rgba(255, 255, 255, 0.8);
   --title-gradient: linear-gradient(135deg, #0f172a 0%, #3b82f6 100%);
@@ -39,6 +47,11 @@ html {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+:where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring-color);
+  outline-offset: 3px;
 }
 
 body {

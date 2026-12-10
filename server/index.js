@@ -5,6 +5,7 @@ const { exec } = require('child_process');
 
 const { buildApp } = require('./app');
 const { parseWingetOutput } = require('./lib/winget-parser');
+const { runWingetUpgradeCheck } = require('./lib/winget-check');
 
 const PORT = process.env.PORT || 3001;
 
@@ -17,7 +18,7 @@ server.listen(PORT, '127.0.0.1', () => {
 // Auto-Updater Cron Job (Runs every 6 hours)
 cron.schedule('0 */6 * * *', () => {
   console.log('[Auto-Updater] Checking for winget upgrades in the background...');
-  exec('powershell -NoProfile -Command "winget upgrade --accept-source-agreements"', { encoding: 'utf8', timeout: 120000 }, (error, stdout) => {
+  runWingetUpgradeCheck(exec, (error, stdout) => {
     if (error || !stdout) return;
 
     const out = stdout || '';
