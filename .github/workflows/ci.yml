@@ -104,12 +104,10 @@ jobs:
     name: Client visual regression
     runs-on: ubuntu-latest
     needs: client-unit
-    # The committed baselines were captured on Windows (win32); Playwright
-    # names snapshots per-OS, so this job's first run(s) on Linux will fail
-    # with "no baseline" until the Linux-generated screenshots are reviewed
-    # and committed (see client/e2e/visual.spec.js-snapshots/). Non-blocking
-    # until then so it doesn't hold up the rest of CI.
-    continue-on-error: true
+    # Linux baselines (*-linux.png) were generated on ubuntu-latest by CI
+    # itself, reviewed against the win32 ones and committed; this job now
+    # blocks like the others. To regenerate them, push to the
+    # ci/visual-baselines-linux branch (see visual-baselines.yml there).
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
