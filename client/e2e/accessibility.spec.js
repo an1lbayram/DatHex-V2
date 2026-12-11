@@ -19,6 +19,20 @@ test.describe('Accessibility (axe)', () => {
     test(`${tab.label} tab has no serious/critical axe violations`, async ({ page }) => {
       await page.getByRole('button', { name: tab.name }).click();
 
+      // Sekme icerigi .animate-fade-in ile 0.4 sn'de opaklasiyor. axe bu
+      // sirada calisirsa yari saydam metni zeminle karistirip sahte bir
+      // kontrast hatasi buluyor (CI'da 3.83:1 gordu; animasyon bitince
+      // gercek oran 4.5:1'in ustunde). Sonsuz donen animasyonlar haric,
+      // sayfadaki tum animasyon/gecislerin bitmesini bekle.
+      await page.evaluate(() =>
+        Promise.all(
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+            .map((a) => a.finished.catch(() => {}))
+        )
+      );
+
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa'])
         .analyze();
